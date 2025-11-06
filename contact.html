@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLink - Contact Us</title>
+    
+    <!-- Google Analytics -->
+    <script src="analytics.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .nav-header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .page-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .content-section {
+            margin-bottom: 40px;
+        }
+        
+        .content-section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        .content-section h3 {
+            color: #764ba2;
+            font-size: 1.4rem;
+            margin: 25px 0 15px 0;
+        }
+        
+        .content-section p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .article-image {
+            width: 100%;
+            max-width: 600px;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .contact-card {
+            background: white;
+            border: 1px solid #eee;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .contact-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .faq-item {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        
+        .faq-answer {
+            padding: 15px 20px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .page-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="nav-header">
+        <div class="nav-container">
+            <div class="nav-logo">🔗 SmartLink</div>
+            <ul class="nav-links">
+                <li><a href="smartlink_3step.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>📧 Contact Us</h1>
+            <p>We're here to help! Get in touch with our team for support, questions, or feedback.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Get in Touch</h2>
+            
+            <div class="article-image">📞 Contact Information</div>
+            
+            <p>We value your feedback and are committed to providing excellent customer support. Whether you have questions about our service, need technical assistance, or want to share suggestions, we're here to help.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email Support</h3>
+                    <p><strong>smartsaathins@gmail.com</strong></p>
+                    <p>Primary contact for all inquiries</p>
+                    <p style="color: #667eea; font-weight: 600;">Response within 24 hours</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">🛡️</div>
+                    <h3>Security Issues</h3>
+                    <p><strong>smartsaathins@gmail.com</strong></p>
+                    <p>Subject: Security Report</p>
+                    <p style="color: #667eea; font-weight: 600;">Priority response within 4 hours</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h3>Business Inquiries</h3>
+                    <p><strong>smartsaathins@gmail.com</strong></p>
+                    <p>Subject: Business Partnership</p>
+                    <p style="color: #667eea; font-weight: 600;">Response within 48 hours</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">🐛</div>
+                    <h3>Bug Reports</h3>
+                    <p><strong>smartsaathins@gmail.com</strong></p>
+                    <p>Subject: Bug Report</p>
+                    <p style="color: #667eea; font-weight: 600;">Response within 12 hours</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Send Us a Message</h2>
+            
+            <div class="article-image">✉️ Contact Form</div>
+            
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="security">Security Issue</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="business">Business Partnership</option>
+                            <option value="privacy">Privacy Concern</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Please describe your inquiry in detail..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+            
+            <div class="highlight-box">
+                <h3>📋 Before You Contact Us</h3>
+                <p>To help us assist you better, please include relevant details such as:</p>
+                <ul>
+                    <li>Your browser type and version</li>
+                    <li>Steps to reproduce any issues</li>
+                    <li>Screenshots if applicable</li>
+                    <li>The shortened URL in question (if relevant)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="article-image">❓ FAQ Section</div>
+            
+            <div class="faq-item">
+                <div class="faq-question">How does the 3-step security verification work?</div>
+                <div class="faq-answer">
+                    Our 3-step verification process includes: (1) Initial security screening and malware detection, (2) Advanced behavioral analysis and reputation checking, and (3) Final security clearance before redirect. Each step includes a countdown timer and manual user interaction to prevent automated attacks.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Is my data stored on your servers?</div>
+                <div class="faq-answer">
+                    No, most of your data is stored locally in your browser's localStorage. We only keep minimal server logs for security purposes, which are automatically deleted after 30 days. Your shortened URLs and click statistics remain on your device.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">How do I report a malicious link?</div>
+                <div class="faq-answer">
+                    If you encounter a suspicious or malicious link, please email us immediately at smartsaathins@gmail.com with the subject "Security Report". Include the shortened URL and any details about the malicious content. We prioritize security reports and respond within 4 hours.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Can I customize my shortened URLs?</div>
+                <div class="faq-answer">
+                    Currently, we generate random 6-character IDs for all shortened URLs to ensure uniqueness and security. Custom URLs are planned for a future update. You can contact us to express interest in this feature.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">What browsers are supported?</div>
+                <div class="faq-answer">
+                    SmartLink works on all modern browsers including Chrome 60+, Firefox 55+, Safari 12+, and Edge 79+. We recommend keeping your browser updated for the best security and performance.
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Response Times</h2>
+            
+            <div class="article-image">⏰ Support Schedule</div>
+            
+            <p>We're committed to providing timely responses to all inquiries:</p>
+            
+            <ul>
+                <li><strong>Security Issues:</strong> Within 4 hours (Priority)</li>
+                <li><strong>Bug Reports:</strong> Within 12 hours</li>
+                <li><strong>General Support:</strong> Within 24 hours</li>
+                <li><strong>Business Inquiries:</strong> Within 48 hours</li>
+                <li><strong>Feature Requests:</strong> Within 72 hours</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <h3>🕐 Support Hours</h3>
+                <p>While we monitor our email 24/7 for security issues, our standard support hours are Monday through Friday, 9 AM to 6 PM (UTC). Non-urgent inquiries received outside these hours will be addressed on the next business day.</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Office Information</h2>
+            
+            <div class="article-image">🏢 Virtual Office</div>
+            
+            <p>SmartLink operates as a digital-first company with team members distributed globally. While we don't have a physical office for visits, we're always available through digital channels.</p>
+            
+            <div class="highlight-box">
+                <h3>🌍 Global Team</h3>
+                <p>Our distributed team allows us to provide better coverage and faster response times across different time zones. All communication is handled through our primary email address: <strong>smartsaathins@gmail.com</strong></p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Follow Up</h2>
+            
+            <div class="article-image">📬 Follow Up Process</div>
+            
+            <p>After contacting us, here's what you can expect:</p>
+            
+            <ol>
+                <li><strong>Acknowledgment:</strong> You'll receive an automated confirmation email</li>
+                <li><strong>Review:</strong> Our team will review your inquiry within the specified timeframe</li>
+                <li><strong>Response:</strong> We'll provide a detailed response or request additional information</li>
+                <li><strong>Resolution:</strong> We'll work with you until your issue is resolved</li>
+                <li><strong>Follow-up:</strong> We may follow up to ensure your satisfaction</li>
+            </ol>
+            
+            <p>If you don't receive a response within the expected timeframe, please don't hesitate to send a follow-up email.</p>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: rgba(255,255,255,0.8);">
+        <p>&copy; 2024 SmartLink - Secure URL Shortening Service</p>
+        <p style="margin-top: 5px; font-size: 0.9rem;">
+            <a href="privacy.html" style="color: rgba(255,255,255,0.7);">Privacy Policy</a> | 
+            <a href="terms.html" style="color: rgba(255,255,255,0.7);">Terms of Service</a> | 
+            <a href="contact.html" style="color: rgba(255,255,255,0.7);">Contact Us</a>
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Create email body
+            const emailBody = `Name: ${name}%0D%0AEmail: ${email}%0D%0ASubject: ${subject}%0D%0A%0D%0AMessage:%0D%0A${encodeURIComponent(message)}`;
+            
+            // Create mailto link
+            const mailtoLink = `mailto:smartsaathins@gmail.com?subject=${encodeURIComponent(subject + ' - Contact Form')}&body=${emailBody}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            alert('Your email client should open now. If it doesn\'t, please send an email manually to smartsaathins@gmail.com');
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>

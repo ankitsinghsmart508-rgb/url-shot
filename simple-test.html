@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple URL Shortener Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        input[type="url"] {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5a6fd8;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e8;
+            border-radius: 8px;
+            display: none;
+            border: 2px solid #4CAF50;
+        }
+        .short-url {
+            font-weight: bold;
+            color: #667eea;
+            word-break: break-all;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Simple URL Shortener Test</h1>
+        <p>Test if URL shortening is working properly</p>
+        
+        <div>
+            <input type="url" id="originalUrl" placeholder="Enter URL (e.g., https://google.com)" required>
+            <button onclick="shortenUrl()">Shorten URL</button>
+        </div>
+
+        <div id="result" class="result">
+            <h3 class="success">✅ URL Shortened Successfully!</h3>
+            <p>Short URL:</p>
+            <div id="shortUrl" class="short-url"></div>
+            <button onclick="copyToClipboard()">📋 Copy URL</button>
+            <button onclick="testRedirect()">🔗 Test Redirect</button>
+        </div>
+
+        <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <h4>Debug Info:</h4>
+            <div id="debug"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentShortId = null;
+        let currentShortUrl = null;
+
+        function addDebug(message) {
+            const debug = document.getElementById('debug');
+            const time = new Date().toLocaleTimeString();
+            debug.innerHTML += `<p><strong>${time}:</strong> ${message}</p>`;
+            console.log(message);
+        }
+
+        function generateShortId() {
+            const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function shortenUrl() {
+            addDebug('🔄 Starting URL shortening...');
+            
+            const originalUrl = document.getElementById('originalUrl').value.trim();
+            addDebug(`📝 Input URL: ${originalUrl}`);
+            
+            if (!originalUrl) {
+                addDebug('❌ No URL entered');
+                alert('Please enter a URL');
+                return;
+            }
+            
+            let fullUrl = originalUrl;
+            if (!originalUrl.startsWith('http://') && !originalUrl.startsWith('https://')) {
+                fullUrl = 'https://' + originalUrl;
+                addDebug(`🔧 Added protocol: ${fullUrl}`);
+            }
+
+            if (!isValidUrl(fullUrl)) {
+                addDebug('❌ Invalid URL format');
+                alert('Please enter a valid URL');
+                return;
+            }
+
+            const shortId = generateShortId();
+            const shortUrl = `${window.location.origin}/u/${shortId}`;
+            
+            addDebug(`🆔 Generated Short ID: ${shortId}`);
+            addDebug(`🔗 Generated Short URL: ${shortUrl}`);
+
+            // Save to localStorage
+            const urlData = {
+                shortId: shortId,
+                originalUrl: fullUrl,
+                shortUrl: shortUrl,
+                clickCount: 0,
+                createdAt: new Date().toISOString()
+            };
+
+            const urls = JSON.parse(localStorage.getItem('smartlink_urls_3step') || '[]');
+            urls.push(urlData);
+            localStorage.setItem('smartlink_urls_3step', JSON.stringify(urls));
+            
+            addDebug('💾 Saved to localStorage');
+
+            // Show result
+            document.getElementById('shortUrl').textContent = shortUrl;
+            document.getElementById('result').style.display = 'block';
+            currentShortId = shortId;
+            currentShortUrl = shortUrl;
+            
+            addDebug('✅ Result displayed successfully!');
+            
+            // Clear input
+            document.getElementById('originalUrl').value = '';
+            
+            // Scroll to result
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyToClipboard() {
+            if (!currentShortUrl) {
+                alert('No URL to copy');
+                return;
+            }
+
+            navigator.clipboard.writeText(currentShortUrl).then(() => {
+                addDebug('📋 URL copied to clipboard');
+                alert('Short URL copied to clipboard!');
+            }).catch(err => {
+                addDebug('❌ Copy failed, using fallback');
+                // Fallback
+                const textArea = document.createElement('textarea');
+                textArea.value = currentShortUrl;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Short URL copied to clipboard!');
+            });
+        }
+
+        function testRedirect() {
+            if (currentShortId) {
+                const step1Url = `step1.html?id=${currentShortId}`;
+                addDebug(`🚀 Opening: ${step1Url}`);
+                window.open(step1Url, '_blank');
+            } else {
+                alert('No short URL available');
+            }
+        }
+
+        // Initialize
+        window.onload = function() {
+            addDebug('🌟 Simple test page loaded');
+            addDebug(`📍 Origin: ${window.location.origin}`);
+        };
+    </script>
+</body>
+</html>

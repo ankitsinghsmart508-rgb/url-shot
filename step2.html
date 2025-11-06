@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLink - Security Step 2</title>
+    
+    <!-- Google Analytics -->
+    <script src="analytics.js"></script>
+    
+    <!-- Supabase Database -->
+    <script src="supabase-config.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .countdown-header {
+            position: sticky;
+            position: -webkit-sticky;
+            top: 0;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+            z-index: 1000;
+            width: 100%;
+            left: 0;
+            right: 0;
+        }
+        
+        .countdown-timer {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .article-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 50px;
+        }
+        
+        .article-content h2 {
+            color: #4facfe;
+            margin: 30px 0 15px 0;
+            font-size: 1.5rem;
+        }
+        
+        .article-content h3 {
+            color: #00f2fe;
+            margin: 25px 0 10px 0;
+            font-size: 1.3rem;
+        }
+        
+        .article-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .article-image {
+            width: 100%;
+            max-width: 600px;
+            height: 250px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .png-article-image {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            border-radius: 15px;
+            margin: 25px auto;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .continue-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 50px 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .continue-section.visible {
+            opacity: 1;
+        }
+        
+        .btn-continue {
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .btn-continue:hover {
+            background: white;
+            color: #667eea;
+            animation: none;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+        
+        .nav-links {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .nav-links a {
+            color: #4facfe;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(79, 172, 254, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="article-container">
+        <!-- Navigation Links -->
+        <div class="nav-links">
+            <a href="smartlink_3step.html">🏠 Home</a>
+            <a href="about.html">📖 About</a>
+            <a href="privacy.html">🔒 Privacy</a>
+            <a href="terms.html">📋 Terms</a>
+            <a href="contact.html">📧 Contact</a>
+        </div>
+
+        <!-- Countdown Header -->
+        <div class="countdown-header">
+            <div style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 10px;">
+                Step 2 of 3 - Advanced Security Analysis
+            </div>
+            <div>🔍 Deep Security Scan</div>
+            <div class="countdown-timer" id="countdown">10</div>
+            <div id="countdownText">Performing advanced security analysis...</div>
+        </div>
+
+        <!-- Article Content -->
+        <div class="article-content">
+            <h1>Advanced Security Analysis: Deep Link Inspection</h1>
+            
+            <div class="article-image">🔬 Deep Analysis Engine</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=300&fit=crop');"></div>
+            
+            <p>The second phase of our security verification process involves comprehensive deep analysis of the target destination. This advanced scanning goes beyond surface-level checks to examine the underlying structure and behavior patterns of websites.</p>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=300&fit=crop');"></div>
+            
+            <h2>Machine Learning in Security</h2>
+            
+            <div class="article-image">🤖 AI Security Intelligence</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=300&fit=crop');"></div>
+            
+            <p>Artificial Intelligence and Machine Learning have revolutionized cybersecurity by enabling systems to learn from patterns and adapt to new threats automatically. Our AI-powered security engine analyzes millions of data points to make intelligent decisions about link safety.</p>
+            
+            <h3>Behavioral Analysis</h3>
+            
+            <p>Modern security systems don't just look at what a website contains, but how it behaves. Behavioral analysis examines user interaction patterns, loading sequences, and network communications to identify potentially malicious activities.</p>
+            
+            <div class="article-image">📈 Behavior Pattern Recognition</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=600&h=300&fit=crop');"></div>
+            
+            <p>By analyzing behavioral patterns, security systems can detect sophisticated attacks that might bypass traditional signature-based detection methods. This includes zero-day exploits and polymorphic malware that constantly changes its appearance.</p>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=300&fit=crop');"></div>
+            
+            <h2>Content Security Analysis</h2>
+            
+            <div class="article-image">🔒 Content Verification System</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=300&fit=crop');"></div>
+            
+            <p>Content security analysis involves examining the actual content of web pages to identify potentially harmful elements. This includes scanning for malicious scripts, suspicious downloads, and deceptive content designed to trick users.</p>
+            
+            <h3>Real-Time Reputation Scoring</h3>
+            
+            <p>Every website and domain receives a real-time reputation score based on various factors including age, hosting provider, SSL certificate status, and historical behavior. This scoring system helps identify potentially risky destinations.</p>
+            
+            <div class="article-image">⭐ Reputation Scoring Matrix</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=300&fit=crop');"></div>
+            
+            <p>Reputation scoring considers multiple factors: domain age, SSL certificate validity, hosting provider reputation, previous security incidents, user reports, and automated security scan results. These factors combine to create a comprehensive risk assessment.</p>
+            
+            <h2>Network Security Protocols</h2>
+            
+            <div class="article-image">🌐 Network Security Infrastructure</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=300&fit=crop');"></div>
+            
+            <p>Network-level security protocols provide an additional layer of protection by monitoring and filtering network traffic. These protocols can detect and block malicious communications before they reach end users.</p>
+            
+            <h3>Encrypted Communication Channels</h3>
+            
+            <p>All security verification processes utilize encrypted communication channels to ensure that sensitive information remains protected during the analysis phase. This prevents man-in-the-middle attacks and data interception.</p>
+            
+            <div class="article-image">🔐 Encryption Technology</div>
+            
+            <p>Advanced encryption technologies, including TLS 1.3 and end-to-end encryption, ensure that all data transmitted during the security verification process remains confidential and tamper-proof.</p>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=300&fit=crop');"></div>
+        </div>
+
+        <!-- Continue Section -->
+        <div class="continue-section" id="continueSection">
+            <div style="font-size: 1.2rem; margin-bottom: 20px; font-weight: 600;">
+                🎯 Step 2 Complete! Advanced analysis finished successfully!
+            </div>
+            <button class="btn-continue" id="continueBtn">CONTINUE TO FINAL STEP</button>
+        </div>
+    </div>
+
+    <script>
+
+        class Step2Handler {
+            constructor() {
+                this.currentShortId = null;
+                this.init();
+            }
+
+            init() {
+                // Get shortId from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                this.currentShortId = urlParams.get('id') || 'demo123';
+                
+                console.log('Step2 initialized with shortId:', this.currentShortId);
+                
+                this.bindEvents();
+                this.startCountdown();
+            }
+
+            bindEvents() {
+                const continueBtn = document.getElementById('continueBtn');
+                if (continueBtn) {
+                    continueBtn.addEventListener('click', () => this.goToStep3());
+                }
+            }
+
+            startCountdown() {
+                console.log('🕐 Starting Step2 countdown timer...');
+                const countdownElement = document.getElementById('countdown');
+                const countdownText = document.getElementById('countdownText');
+                const continueSection = document.getElementById('continueSection');
+                
+                console.log('Step2 countdown elements found:', {
+                    countdownElement: !!countdownElement,
+                    countdownText: !!countdownText,
+                    continueSection: !!continueSection
+                });
+                
+                if (!countdownElement) {
+                    console.error('❌ Step2 countdown element not found!');
+                    return;
+                }
+                
+                let remaining = 10;
+                console.log('⏰ Starting Step2 10 second countdown');
+
+                const timer = setInterval(() => {
+                    remaining--;
+                    countdownElement.textContent = remaining;
+                    console.log(`⏳ Step2 Countdown: ${remaining}`);
+
+                    if (remaining <= 0) {
+                        clearInterval(timer);
+                        console.log('✅ Step2 countdown completed!');
+                        countdownElement.textContent = 'Scroll down and tap CONTINUE';
+                        countdownElement.style.fontSize = '1.2rem';
+                        countdownElement.style.color = '#4CAF50';
+                        
+                        if (countdownText) {
+                            countdownText.textContent = 'Step 2 complete! Advanced analysis finished successfully!';
+                        }
+                        
+                        if (continueSection) {
+                            continueSection.classList.add('visible');
+                            console.log('✅ Step2 continue section made visible');
+                        }
+                    }
+                }, 1000);
+            }
+
+            goToStep3() {
+                // Open step 3 page
+                window.location.href = `step3.html?id=${this.currentShortId}`;
+            }
+        }
+
+        // Initialize Step 2 (Security detection disabled)
+        (async () => {
+            const step2 = new Step2Handler();
+        })();
+    </script>
+</body>
+</html>

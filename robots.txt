@@ -1,0 +1,42 @@
+User-agent: *
+Allow: /
+
+# Main pages
+Allow: /smartlink_3step.html
+Allow: /about.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /contact.html
+
+# Step pages (allow but lower priority)
+Allow: /step1.html
+Allow: /step2.html
+Allow: /step3.html
+
+# Static assets
+Allow: /styles.css
+Allow: /script.js
+
+# Disallow test and development files
+Disallow: /test.html
+Disallow: /launch.html
+Disallow: /smartlink_standalone.html
+Disallow: /smartlink_article.html
+Disallow: /server.js
+Disallow: /simple_server.py
+Disallow: /package.json
+Disallow: /start_server.bat
+
+# Disallow shortened URL patterns to prevent indexing of redirect pages
+Disallow: /u/
+Disallow: /go/
+Disallow: /final/
+
+# Sitemap location
+Sitemap: https://smartlink.site/sitemap.xml
+
+# Crawl delay (optional - 1 second between requests)
+Crawl-delay: 1
+
+# Cache directive
+Cache-Control: public, max-age=86400

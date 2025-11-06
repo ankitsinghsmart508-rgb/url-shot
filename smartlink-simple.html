@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLink - Simple Version</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav style="background: rgba(255, 255, 255, 0.1); padding: 10px 0; margin-bottom: 20px;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+            <div style="font-size: 1.5rem; font-weight: bold; color: white;">🔗 SmartLink</div>
+            <ul style="display: flex; gap: 20px; list-style: none; margin: 0; padding: 0;">
+                <li><a href="smartlink-simple.html" style="color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; background: rgba(255, 255, 255, 0.2);">Home</a></li>
+                <li><a href="about.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 8px 15px; border-radius: 5px;">About</a></li>
+                <li><a href="privacy.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 8px 15px; border-radius: 5px;">Privacy</a></li>
+                <li><a href="terms.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 8px 15px; border-radius: 5px;">Terms</a></li>
+                <li><a href="contact.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 8px 15px; border-radius: 5px;">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <h1>🔗 SmartLink</h1>
+            <p>Secure 3-Step URL Shortening Service</p>
+            <p style="color: rgba(255,255,255,0.8); margin-top: 10px;">Enhanced Security with Triple Verification</p>
+        </header>
+
+        <main class="main-content">
+            <div class="shortener-section">
+                <h2>Shorten Your URL</h2>
+                <div class="input-group">
+                    <input type="url" id="originalUrl" placeholder="Enter your long URL here..." required>
+                    <button id="shortenBtn" class="btn-primary">Shorten URL</button>
+                </div>
+                <div id="result" class="result-section" style="display: none;">
+                    <div class="result-card">
+                        <h3>Your Short Link is Ready!</h3>
+                        <div class="short-url-display">
+                            <input type="text" id="shortUrl" readonly>
+                            <button id="copyBtn" class="btn-copy">📋 Copy</button>
+                        </div>
+                        <div class="action-buttons" style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+                            <button id="redirectBtn" class="btn-continue">🔗 Redirect</button>
+                        </div>
+                        <p class="security-note">🔒 This link uses 3-step verification for maximum security</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Your Shortened URLs</h2>
+                <div id="urlDashboard" class="dashboard">
+                    <div class="empty-state">
+                        <p>No URLs shortened yet. Create your first short link above!</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer style="text-align: center; padding: 20px; color: rgba(255,255,255,0.8);">
+            <p>&copy; 2024 SmartLink - Secure URL Shortening Service</p>
+            <p style="margin-top: 5px; font-size: 0.9rem;">
+                <a href="about.html" style="color: rgba(255,255,255,0.7);">About</a> | 
+                <a href="privacy.html" style="color: rgba(255,255,255,0.7);">Privacy Policy</a> | 
+                <a href="terms.html" style="color: rgba(255,255,255,0.7);">Terms of Service</a> | 
+                <a href="disclaimer.html" style="color: rgba(255,255,255,0.7);">Disclaimer</a> | 
+                <a href="contact.html" style="color: rgba(255,255,255,0.7);">Contact Us</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        class SmartLinkSimple {
+            constructor() {
+                this.baseUrl = window.location.origin;
+                this.currentShortId = null;
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.loadDashboard();
+                console.log('SmartLink Simple initialized successfully');
+            }
+
+            generateShortId() {
+                const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let result = '';
+                for (let i = 0; i < 6; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return result;
+            }
+
+            isValidUrl(string) {
+                try {
+                    new URL(string);
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+
+            getStoredUrls() {
+                const stored = localStorage.getItem('smartlink_urls_3step');
+                return stored ? JSON.parse(stored) : [];
+            }
+
+            saveUrl(urlData) {
+                const urls = this.getStoredUrls();
+                urls.push(urlData);
+                localStorage.setItem('smartlink_urls_3step', JSON.stringify(urls));
+            }
+
+            getUrlByShortId(shortId) {
+                const urls = this.getStoredUrls();
+                return urls.find(url => url.shortId === shortId);
+            }
+
+            bindEvents() {
+                const shortenBtn = document.getElementById('shortenBtn');
+                const originalUrlInput = document.getElementById('originalUrl');
+
+                if (shortenBtn) {
+                    shortenBtn.addEventListener('click', () => this.shortenUrl());
+                }
+
+                if (originalUrlInput) {
+                    originalUrlInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.shortenUrl();
+                        }
+                    });
+                }
+            }
+
+            shortenUrl() {
+                console.log('🔄 Starting URL shortening...');
+                const originalUrl = document.getElementById('originalUrl').value.trim();
+                
+                if (!originalUrl) {
+                    alert('Please enter a URL to shorten');
+                    return;
+                }
+                
+                let fullUrl = originalUrl;
+                if (!originalUrl.startsWith('http://') && !originalUrl.startsWith('https://')) {
+                    fullUrl = 'https://' + originalUrl;
+                }
+
+                if (!this.isValidUrl(fullUrl)) {
+                    alert('Please enter a valid URL');
+                    return;
+                }
+
+                const shortId = this.generateShortId();
+                const shortUrl = `${window.location.origin}/u/${shortId}`;
+                
+                console.log('✅ Generated:', { shortId, shortUrl });
+
+                const urlData = {
+                    shortId: shortId,
+                    originalUrl: fullUrl,
+                    shortUrl: shortUrl,
+                    clickCount: 0,
+                    createdAt: new Date().toISOString()
+                };
+
+                // Save to localStorage
+                this.saveUrl(urlData);
+                
+                // Update dashboard
+                this.loadDashboard();
+                
+                // Clear input
+                document.getElementById('originalUrl').value = '';
+
+                // Show result
+                this.showResult(shortUrl, shortId);
+            }
+
+            showResult(shortUrl, shortId) {
+                const resultSection = document.getElementById('result');
+                const shortUrlInput = document.getElementById('shortUrl');
+                const copyBtn = document.getElementById('copyBtn');
+                const redirectBtn = document.getElementById('redirectBtn');
+
+                if (shortUrlInput) {
+                    shortUrlInput.value = shortUrl;
+                }
+                
+                this.currentShortId = shortId;
+                
+                // Copy button
+                if (copyBtn) {
+                    copyBtn.onclick = () => this.copyToClipboard(shortUrl);
+                }
+                
+                // Redirect button
+                if (redirectBtn) {
+                    redirectBtn.onclick = () => this.openStep1(shortId);
+                }
+                
+                // Show result
+                if (resultSection) {
+                    resultSection.style.display = 'block';
+                    resultSection.scrollIntoView({ behavior: 'smooth' });
+                    console.log('✅ Result section displayed');
+                }
+            }
+
+            async copyToClipboard(url) {
+                try {
+                    await navigator.clipboard.writeText(url);
+                    alert('Short URL copied to clipboard!');
+                    console.log('✅ URL copied successfully');
+                } catch (err) {
+                    // Fallback
+                    const textArea = document.createElement('textarea');
+                    textArea.value = url;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    alert('Short URL copied to clipboard!');
+                    console.log('✅ URL copied via fallback');
+                }
+            }
+
+            openStep1(shortId) {
+                const step1Url = `step1.html?id=${shortId}`;
+                window.open(step1Url, '_blank');
+                console.log('🚀 Opened step1:', step1Url);
+            }
+
+            loadDashboard() {
+                const urls = this.getStoredUrls();
+                const dashboard = document.getElementById('urlDashboard');
+                
+                if (urls.length === 0) {
+                    dashboard.innerHTML = '<div class="empty-state"><p>No URLs shortened yet. Create your first short link above!</p></div>';
+                    return;
+                }
+
+                dashboard.innerHTML = urls.map(url => `
+                    <div class="url-item">
+                        <div class="url-info">
+                            <div class="short-url">${url.shortUrl}</div>
+                            <div class="click-count">Clicks: ${url.clickCount}</div>
+                        </div>
+                        <div class="url-actions">
+                            <button onclick="window.smartlink.copyToClipboard('${url.shortUrl}')" class="btn-copy">📋 Copy</button>
+                            <button onclick="window.smartlink.openStep1('${url.shortId}')" class="btn-test">🔗 Redirect</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Initialize SmartLink Simple
+        const smartlink = new SmartLinkSimple();
+        window.smartlink = smartlink;
+    </script>
+</body>
+</html>

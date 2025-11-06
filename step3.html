@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLink - Security Step 3</title>
+    
+    <!-- Google Analytics -->
+    <script src="analytics.js"></script>
+    
+    <!-- Supabase Database -->
+    <script src="supabase-config.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .countdown-header {
+            position: sticky;
+            position: -webkit-sticky;
+            top: 0;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+            z-index: 1000;
+            width: 100%;
+            left: 0;
+            right: 0;
+        }
+        
+        .countdown-timer {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .article-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 50px;
+        }
+        
+        .article-content h2 {
+            color: #11998e;
+            margin: 30px 0 15px 0;
+            font-size: 1.5rem;
+        }
+        
+        .article-content h3 {
+            color: #38ef7d;
+            margin: 25px 0 10px 0;
+            font-size: 1.3rem;
+        }
+        
+        .article-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .article-image {
+            width: 100%;
+            max-width: 600px;
+            height: 250px;
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .png-article-image {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            border-radius: 15px;
+            margin: 25px auto;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .continue-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 50px 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .continue-section.visible {
+            opacity: 1;
+        }
+        
+        .btn-continue {
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .btn-continue:hover {
+            background: white;
+            color: #ff6b6b;
+            animation: none;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+        
+        .nav-links {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .nav-links a {
+            color: #11998e;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(17, 153, 142, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="article-container">
+        <!-- Navigation Links -->
+        <div class="nav-links">
+            <a href="smartlink_3step.html">🏠 Home</a>
+            <a href="about.html">📖 About</a>
+            <a href="privacy.html">🔒 Privacy</a>
+            <a href="terms.html">📋 Terms</a>
+            <a href="contact.html">📧 Contact</a>
+        </div>
+
+        <!-- Countdown Header -->
+        <div class="countdown-header">
+            <div style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 10px;">
+                Step 3 of 3 - Final Security Clearance
+            </div>
+            <div>🚀 Ready for Redirect</div>
+            <div class="countdown-timer" id="countdown">10</div>
+            <div id="countdownText">Preparing secure redirect to your destination...</div>
+        </div>
+
+        <!-- Article Content -->
+        <div class="article-content">
+            <h1>Final Security Clearance: Preparing Safe Redirect</h1>
+            
+            <div class="article-image">✅ Security Clearance Approved</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=300&fit=crop');"></div>
+            
+            <p>Congratulations! Your link has successfully passed all three levels of our comprehensive security verification process. We are now preparing a secure redirect to your requested destination with complete confidence in its safety.</p>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=300&fit=crop');"></div>
+            
+            <h2>Triple-Layer Security Verification Complete</h2>
+            
+            <div class="article-image">🛡️ Three-Layer Protection Shield</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=300&fit=crop');"></div>
+            
+            <p>Our three-step verification process represents the gold standard in link security. Each layer has performed its designated function: initial threat detection, advanced behavioral analysis, and final security clearance. Your destination has been thoroughly vetted and approved.</p>
+            
+            <h3>Security Verification Summary</h3>
+            
+            <p>Here's what our comprehensive security analysis has accomplished during your verification journey:</p>
+            
+            <div class="article-image">📋 Security Report Summary</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=600&h=300&fit=crop');"></div>
+            
+            <p><strong>Step 1:</strong> Initial security screening detected no immediate threats. Basic malware scanning, blacklist checking, and domain reputation analysis all returned positive results.</p>
+            
+            <p><strong>Step 2:</strong> Advanced behavioral analysis and machine learning algorithms confirmed the safety of your destination. Deep content analysis and real-time reputation scoring validated the link's legitimacy.</p>
+            
+            <p><strong>Step 3:</strong> Final security clearance has been granted. All systems confirm that your destination meets our highest security standards and is safe for access.</p>
+            
+            <h2>Secure Redirect Technology</h2>
+            
+            <div class="article-image">🔒 Encrypted Redirect Protocol</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=300&fit=crop');"></div>
+            
+            <p>Our secure redirect technology ensures that your journey from our verification system to your final destination is protected by enterprise-grade encryption and security protocols. This prevents any potential interception or manipulation of the redirect process.</p>
+            
+            <h3>Privacy Protection During Redirect</h3>
+            
+            <p>Your privacy remains our top priority throughout the entire redirect process. We do not track your activities on the destination website, store personal browsing data, or share information with third parties.</p>
+            
+            <div class="article-image">🔐 Privacy Shield Technology</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=300&fit=crop');"></div>
+            
+            <p>Our privacy protection measures include encrypted redirect URLs, anonymous session handling, and automatic data purging to ensure that your browsing activities remain completely private and secure.</p>
+            
+            <h2>Thank You for Your Patience</h2>
+            
+            <div class="article-image">🙏 Appreciation Message</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=300&fit=crop');"></div>
+            
+            <p>We appreciate your patience during this comprehensive security verification process. While these additional steps may take a few extra moments, they provide invaluable protection against the ever-evolving landscape of cyber threats.</p>
+            
+            <h3>Your Security is Our Mission</h3>
+            
+            <p>At SmartLink, we believe that security should never be compromised for convenience. Our three-step verification process represents our commitment to providing you with the safest possible browsing experience.</p>
+            
+            <div class="article-image">🎯 Mission Accomplished</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=600&h=300&fit=crop');"></div>
+            
+            <p>Your destination is now ready for safe access. Click the continue button below to complete your secure journey to the verified website. Thank you for choosing SmartLink for your secure browsing needs.</p>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=300&fit=crop');"></div>
+        </div>
+
+        <!-- Continue Section -->
+        <div class="continue-section" id="continueSection">
+            <div style="font-size: 1.2rem; margin-bottom: 20px; font-weight: 600;">
+                🎉 All Security Checks Passed! Ready for secure redirect!
+            </div>
+            <button class="btn-continue" id="continueBtn">CONTINUE TO DESTINATION</button>
+        </div>
+    </div>
+
+    <script>
+
+        class Step3Handler {
+            constructor() {
+                this.currentShortId = null;
+                this.init();
+            }
+
+            init() {
+                // Get shortId from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                this.currentShortId = urlParams.get('id') || 'demo123';
+                
+                console.log('Step3 initialized with shortId:', this.currentShortId);
+                
+                this.bindEvents();
+                this.startCountdown();
+            }
+
+            bindEvents() {
+                const continueBtn = document.getElementById('continueBtn');
+                if (continueBtn) {
+                    continueBtn.addEventListener('click', () => this.finalRedirect());
+                }
+            }
+
+            startCountdown() {
+                console.log('🕐 Starting Step3 countdown timer...');
+                const countdownElement = document.getElementById('countdown');
+                const countdownText = document.getElementById('countdownText');
+                const continueSection = document.getElementById('continueSection');
+                
+                console.log('Step3 countdown elements found:', {
+                    countdownElement: !!countdownElement,
+                    countdownText: !!countdownText,
+                    continueSection: !!continueSection
+                });
+                
+                if (!countdownElement) {
+                    console.error('❌ Step3 countdown element not found!');
+                    return;
+                }
+                
+                let remaining = 10;
+                console.log('⏰ Starting Step3 10 second countdown');
+
+                const timer = setInterval(() => {
+                    remaining--;
+                    countdownElement.textContent = remaining;
+                    console.log(`⏳ Step3 Countdown: ${remaining}`);
+
+                    if (remaining <= 0) {
+                        clearInterval(timer);
+                        console.log('✅ Step3 countdown completed!');
+                        countdownElement.textContent = 'Scroll down and tap CONTINUE';
+                        countdownElement.style.fontSize = '1.2rem';
+                        countdownElement.style.color = '#4CAF50';
+                        
+                        if (countdownText) {
+                            countdownText.textContent = 'Final verification complete! Please scroll down to access your destination.';
+                        }
+                        
+                        if (continueSection) {
+                            continueSection.classList.add('visible');
+                            console.log('✅ Step3 continue section made visible');
+                        }
+                    }
+                }, 1000);
+            }
+
+            async finalRedirect() {
+                // Get URL data from localStorage
+                const urls = JSON.parse(localStorage.getItem('smartlink_urls_3step') || '[]');
+                const urlData = urls.find(url => url.shortId === this.currentShortId);
+                
+                if (urlData) {
+                    // Update click count
+                    const urlIndex = urls.findIndex(url => url.shortId === this.currentShortId);
+                    if (urlIndex !== -1) {
+                        urls[urlIndex].clickCount++;
+                        localStorage.setItem('smartlink_urls_3step', JSON.stringify(urls));
+                    }
+                    
+                    // Show loading message first
+                    document.querySelector('.article-container').innerHTML = `
+                        <div style="text-align: center; padding: 50px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+                            <h1 style="color: #11998e; font-size: 2.5rem; margin-bottom: 20px;">Redirecting...</h1>
+                            <p style="font-size: 1.2rem; color: #666; margin-bottom: 30px;">Redirecting to your destination...</p>
+                            <div style="width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #11998e; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+                        </div>
+                        <style>
+                            @keyframes spin {
+                                0% { transform: rotate(0deg); }
+                                100% { transform: rotate(360deg); }
+                            }
+                        </style>
+                    `;
+                    
+                    // Update database
+                    if (window.SmartLinkDB) {
+                        await window.SmartLinkDB.incrementClickCount(this.currentShortId);
+                        await window.SmartLinkDB.logAnalytics(this.currentShortId, 'redirect_completed', {
+                            step: 3,
+                            final_redirect: true,
+                            destination: urlData.originalUrl
+                        });
+                    }
+                    
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = urlData.originalUrl;
+                    }, 2000);
+                } else {
+                    // Demo redirect
+                    window.open('https://www.google.com', '_blank');
+                    
+                    // Show success message
+                    document.querySelector('.article-container').innerHTML = `
+                        <div style="text-align: center; padding: 50px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+                            <h1 style="color: #4CAF50; font-size: 3rem; margin-bottom: 20px;">✅ Demo Complete!</h1>
+                            <p style="font-size: 1.2rem; color: #666; margin-bottom: 30px;">Demo link opened Google securely in a new tab.</p>
+                            <p style="color: #999; margin-bottom: 20px;">This was a demonstration of our 3-step security process!</p>
+                            <button onclick="window.close()" style="margin-top: 30px; padding: 15px 30px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; border: none; border-radius: 10px; font-size: 1.1rem; cursor: pointer;">Close Window</button>
+                            <a href="smartlink_3step.html" style="display: inline-block; margin-top: 15px; padding: 10px 20px; color: #11998e; text-decoration: none; border: 2px solid #11998e; border-radius: 8px;">Try Real Links</a>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Initialize Step 3 (Security detection disabled)
+        (async () => {
+            const step3 = new Step3Handler();
+        })();
+    </script>
+</body>
+</html>

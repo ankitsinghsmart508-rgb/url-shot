@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLink - Security Step 1</title>
+    
+    <!-- Google Analytics -->
+    <script src="analytics.js"></script>
+    
+    <!-- Supabase Database -->
+    <script src="supabase-config.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .countdown-header {
+            position: sticky;
+            position: -webkit-sticky;
+            top: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            z-index: 1000;
+            width: 100%;
+            left: 0;
+            right: 0;
+        }
+        
+        .countdown-timer {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .article-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 50px;
+        }
+        
+        .article-content h2 {
+            color: #667eea;
+            margin: 30px 0 15px 0;
+            font-size: 1.5rem;
+        }
+        
+        .article-content h3 {
+            color: #764ba2;
+            margin: 25px 0 10px 0;
+            font-size: 1.3rem;
+        }
+        
+        .article-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .article-image {
+            width: 100%;
+            max-width: 600px;
+            height: 250px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .png-article-image {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            border-radius: 15px;
+            margin: 25px auto;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .continue-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 50px 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .continue-section.visible {
+            opacity: 1;
+        }
+        
+        .btn-continue {
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .btn-continue:hover {
+            background: white;
+            color: #4facfe;
+            animation: none;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+        
+        .nav-links {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .nav-links a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="article-container">
+        <!-- Navigation Links -->
+        <div class="nav-links">
+            <a href="smartlink_3step.html">🏠 Home</a>
+            <a href="about.html">📖 About</a>
+            <a href="privacy.html">🔒 Privacy</a>
+            <a href="terms.html">📋 Terms</a>
+            <a href="contact.html">📧 Contact</a>
+        </div>
+
+        <!-- Countdown Header -->
+        <div class="countdown-header">
+            <div style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 10px;">
+                Step 1 of 3 - Initial Security Verification
+            </div>
+            <div>🔒 SmartLink Security Check</div>
+            <div class="countdown-timer" id="countdown">10</div>
+            <div id="countdownText">Please wait while we verify the link...</div>
+        </div>
+
+        <!-- Article Content -->
+        <div class="article-content">
+            <h1>Understanding Digital Security: The First Line of Defense</h1>
+            
+            <div class="article-image">🛡️ Security Shield Protection</div>
+            
+            <p>In the rapidly evolving digital landscape, security has become the cornerstone of safe internet navigation. Every click, every link, and every interaction carries potential risks that require sophisticated protection mechanisms.</p>
+            
+            <h2>User Protection Measures</h2>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=300&fit=crop');"></div>
+            
+            <div class="article-image">👤 User Protection</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=300&fit=crop');"></div>
+            
+            <p>Cybercriminals have evolved their tactics significantly over the past decade. What once were simple phishing attempts have now transformed into sophisticated social engineering attacks that can deceive even the most cautious users.</p>
+            
+            <h3>Common Attack Vectors</h3>
+            
+            <p>Understanding how attacks occur is the first step in prevention. Modern cyber threats utilize multiple vectors to compromise user security:</p>
+            
+            <div class="article-image">🎯 Attack Vector Analysis</div>
+            
+            <p>Malicious links represent one of the most common attack vectors in today's digital environment. These links can appear legitimate while hiding dangerous payloads that can compromise personal information, install malware, or redirect users to fraudulent websites.</p>
+            
+            <h2>The Importance of Link Verification</h2>
+            
+            <div class="article-image">🔍 Link Verification Process</div>
+            
+            <p>Link verification serves as a critical checkpoint in the journey from source to destination. By implementing multiple verification steps, we can significantly reduce the risk of malicious redirects and protect users from potential threats.</p>
+            
+            <h3>Multi-Layer Security Approach</h3>
+            
+            <p>Our three-step verification process represents a multi-layer security approach that examines links from multiple angles:</p>
+            
+            <div class="article-image">🔒 Security Verification Engine</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=600&h=300&fit=crop');"></div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=300&fit=crop');"></div>
+            
+            <p>Welcome to SmartLink's advanced security verification system. This first step involves comprehensive scanning and analysis of your requested URL to ensure maximum safety and protection against potential threats.</p>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=300&fit=crop');"></div>
+            
+            
+            <div class="article-image">🛡️ Threat Detection System</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=600&h=300&fit=crop');"></div>
+            
+            <p>Modern security systems employ artificial intelligence and machine learning algorithms to detect threats in real-time. These systems can analyze patterns, behaviors, and characteristics that might indicate malicious intent.</p>
+            
+            <h3>Advanced Analytics</h3>
+            
+            <p>The power of advanced analytics lies in its ability to process vast amounts of data quickly and accurately. By analyzing millions of data points simultaneously, these systems can identify potential threats before they reach end users.</p>
+            
+            <div class="article-image">📊 Analytics Dashboard</div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=300&fit=crop');"></div>
+            
+            <p>Security analytics provide valuable insights into threat patterns, user behavior, and system performance. This information helps security teams make informed decisions about protection strategies and system improvements.</p>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=300&fit=crop');"></div>
+            
+            <div class="png-article-image" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=300&fit=crop');"></div>
+        </div>
+
+        <!-- Continue Section -->
+        <div class="continue-section" id="continueSection">
+            <div style="font-size: 1.2rem; margin-bottom: 20px; font-weight: 600;">
+                🎯 Step 1 Complete! You found the continue button by scrolling down manually!
+            </div>
+            <button class="btn-continue" id="continueBtn">CONTINUE TO STEP 2</button>
+        </div>
+    </div>
+
+    <script>
+
+        class Step1Handler {
+            constructor() {
+                this.currentShortId = this.getShortIdFromUrl();
+                this.startTime = Date.now();
+                this.init();
+            }
+
+            getShortIdFromUrl() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('id') || 'demo123';
+            }
+
+            init() {
+                // Get shortId from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                this.currentShortId = urlParams.get('id') || 'demo123';
+                
+                console.log('Step1 initialized with shortId:', this.currentShortId);
+                
+                this.bindEvents();
+                this.startCountdown();
+            }
+
+            bindEvents() {
+                const continueBtn = document.getElementById('continueBtn');
+                if (continueBtn) {
+                    continueBtn.addEventListener('click', () => this.goToStep2());
+                }
+            }
+
+            startCountdown() {
+                console.log('🕐 Starting countdown timer...');
+                const countdownElement = document.getElementById('countdown');
+                const countdownText = document.getElementById('countdownText');
+                const continueSection = document.getElementById('continueSection');
+                
+                console.log('Countdown elements found:', {
+                    countdownElement: !!countdownElement,
+                    countdownText: !!countdownText,
+                    continueSection: !!continueSection
+                });
+                
+                if (!countdownElement) {
+                    console.error('❌ Countdown element not found!');
+                    return;
+                }
+                
+                let remaining = 10;
+                console.log('⏰ Starting 10 second countdown');
+
+                const timer = setInterval(() => {
+                    remaining--;
+                    countdownElement.textContent = remaining;
+                    console.log(`⏳ Countdown: ${remaining}`);
+
+                    if (remaining <= 0) {
+                        clearInterval(timer);
+                        console.log('✅ Countdown completed!');
+                        countdownElement.textContent = 'Scroll down and tap CONTINUE';
+                        countdownElement.style.fontSize = '1.2rem';
+                        countdownElement.style.color = '#4CAF50';
+                        
+                        if (countdownText) {
+                            countdownText.textContent = 'Step 1 verification complete! Please scroll down manually to find the continue button.';
+                        }
+                        
+                        if (continueSection) {
+                            continueSection.classList.add('visible');
+                            console.log('✅ Continue section made visible');
+                        }
+                    }
+                }, 1000);
+            }
+
+            async goToStep2() {
+                // Track step completion
+                if (window.trackEvent) {
+                    window.trackEvent('step1_completed', 'Security Process', this.currentShortId);
+                }
+                
+                // Log to database
+                if (window.SmartLinkDB) {
+                    await window.SmartLinkDB.logAnalytics(this.currentShortId, 'step1_completed', {
+                        step: 1,
+                        time_spent: Date.now() - this.startTime
+                    });
+                }
+                
+                // Open step 2 page
+                window.location.href = `step2.html?id=${this.currentShortId}`;
+            }
+        }
+
+        // Initialize Step 1 (Security detection disabled)
+        (async () => {
+            const step1 = new Step1Handler();
+        })();
+    </script>
+</body>
+</html>
